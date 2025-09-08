@@ -1,0 +1,122 @@
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color:#fff;
+  background:#111;
+  scroll-behavior: smooth;
+  position: relative;
+  overflow-x:hidden;
+}
+
+/* Particles */
+#particles-js {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  z-index:0;
+}
+
+/* Navbar */
+nav { position: fixed; top:0; width:100%; background: rgba(0,0,0,0.85); padding: 15px 0; z-index: 1000; }
+nav ul { display:flex; justify-content:center; gap:40px; list-style:none; }
+nav a { text-decoration:none; color: gold; font-weight:700; transition:0.3s; }
+nav a:hover { color:#fff; text-shadow:0 0 10px gold; }
+
+/* Sections */
+.section { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; padding:80px 20px; position:relative; z-index:1; opacity:0; transform:translateY(50px); transition: all 1s ease-out; }
+.section.visible { opacity:1; transform:translateY(0); }
+
+/* Hero service icons */
+.hero-icons { display:flex; justify-content:center; gap:30px; margin-bottom:20px; position:relative; }
+.hero-icon { width:50px; opacity:0; transform:translateY(-20px); transition: all 0.5s ease; }
+.hero-icon.visible { opacity:1; transform:translateY(0); }
+
+/* Headings */
+h2,h3 { color: gold; text-shadow:2px 2px 8px rgba(255,215,0,0.5); margin-bottom:20px; position: relative; overflow:hidden; }
+
+p { color:#fff; max-width:700px; font-size:1.2rem; margin-bottom:30px; }
+
+/* Home Section */
+.home-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Logo above “mutd.” */
+.home-logo {
+    width: 150px; /* adjust as needed */
+    height: auto;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.home-logo:hover {
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+/* Home H1 interactive glow */
+.home-section h1.shimmer {
+    font-size: 6rem; /* bigger font size */
+    font-weight: 900; /* extra bold */
+    letter-spacing: 5px;
+    text-shadow: 2px 2px 8px rgba(255,215,0,0.5);
+    transition: text-shadow 0.3s ease, transform 0.3s ease;
+}
+.home-section h1.shimmer:hover {
+    text-shadow: 0 0 20px gold, 0 0 40px gold;
+    transform: scale(1.05);
+}
+.home-section h1.shimmer::after {
+    content: none; /* remove shimmer */
+}
+
+/* Buttons */
+.btn { padding:15px 40px; font-size:1.2rem; border-radius:50px; border:2px solid gold; background:transparent; color: gold; cursor:pointer; transition: all 0.3s ease; }
+.btn:hover { background: gold; color:#111; transform:scale(1.1); animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { box-shadow:0 0 10px gold; } 50% { box-shadow:0 0 20px gold; } 100% { box-shadow:0 0 10px gold; } }
+
+/* Hero animated words */
+.hero-text { font-size:2rem; margin-bottom:20px; }
+.animated-words { font-weight:700; }
+
+/* Home Lottie (can remove if not used) */
+.home-lottie { position:absolute; width:200px; height:200px; top:150px; left:50%; transform:translateX(-50%); opacity:0.6; }
+
+/* Mini Home Stats */
+.home-stats { display:flex; justify-content:center; gap:40px; margin-bottom:30px; font-weight:bold; }
+.home-stats div { color: gold; }
+
+/* Grids */
+.services-grid, .testimonial-carousel, .stats-grid, .about-values { display:flex; flex-wrap:wrap; justify-content:center; gap:30px; margin-top:30px; }
+.service-card, .testimonial-card, .value-card { background: rgba(255,255,255,0.05); border:2px solid gold; padding:30px; border-radius:15px; width:250px; transition: transform 0.5s ease, box-shadow 0.5s ease; opacity:0; transform:translateY(50px); }
+.service-card.visible, .testimonial-card.visible, .value-card.visible { opacity:1; transform:translateY(0); }
+.service-card:hover, .testimonial-card:hover, .value-card:hover { transform:scale(1.05); box-shadow:0 0 20px gold; }
+.testimonial-card.active { display:block; }
+.testimonial-card:not(.active) { display:none; }
+.testimonial-card h4 { margin-top:15px; color: gold; }
+.stat-card { text-align:center; opacity:0; transform:translateY(50px); transition: all 1s ease-out; }
+.stat-card.visible { opacity:1; transform:translateY(0); }
+.stat-card h3 { font-size:2.5rem; color: gold; }
+
+/* Gradient shimmer overlay */
+.gradient-card { background: linear-gradient(270deg, rgba(255,215,0,0.1), rgba(255,215,0,0.3)); background-size: 400% 400%; animation: gradientShift 6s ease infinite; }
+@keyframes gradientShift { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:0% 50%; } }
+
+/* Lottie containers for services */
+.lottie-container { width:100px; height:100px; margin:0 auto 15px auto; pointer-events:none; opacity:0.8; transition: transform 0.3s ease; }
+.service-card:hover .lottie-container { transform: scale(1.2); }
+
+/* Form */
+form { display:flex; flex-direction:column; gap:15px; max-width:500px; margin:auto; }
+input, textarea { padding:12px; border:none; border-radius:8px; outline:none; font-size:1rem; }
+button { background:#d4af37; border:none; padding:14px; border-radius:30px; font-weight:bold; cursor:pointer; transition: transform 0.3s ease; }
+button:hover { transform: scale(1.05); }
+
+/* Footer */
+footer { text-align:center; padding:20px; background: rgba(0,0,0,0.85); margin-top:40px; border-top:1px solid #333; }
